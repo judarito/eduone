@@ -1,4 +1,4 @@
-# BaseForge SaaS
+# EduOne
 ## Plan maestro de ejecución — Web, Mobile, API y PostgreSQL
 
 > Documento vivo para construir una base SaaS multitenant reutilizable mediante forks.
@@ -215,7 +215,7 @@ Por defecto:
 # 5. Estructura objetivo del repositorio
 
 ```text
-baseforge/
+eduone/
 ├── apps/
 │   ├── api/
 │   ├── web/
@@ -469,8 +469,8 @@ Crear la estructura base para web, mobile, API y paquetes compartidos.
 ## Comandos sugeridos
 
 ```bash
-mkdir baseforge
-cd baseforge
+mkdir eduone
+cd eduone
 git init
 bun init -y
 bun add -D turbo typescript eslint prettier
@@ -2014,13 +2014,13 @@ bun run create-app --name ofirone --display-name "OfirOne"
 **Lo que hace:**
 1. Parsea y valida los argumentos
 2. Escanea recursivamente todos los archivos del proyecto (excluyendo `node_modules/`, `dist/`, `.git/`)
-3. Reemplaza todas las ocurrencias de `BaseForge`, `baseforge`, `BaseForge SaaS`, `baseforge_user`, `baseforge_db`, `@baseforge/`, etc.
+3. Reemplaza todas las ocurrencias de `Eduone`, `eduone`, `EduOne`, `eduone_user`, `eduone_db`, `@eduone/`, etc.
 4. Actualiza identificadores de la app mobile (`app.json`)
 5. Regenera `.env` y `.env.example` con los valores del fork
 6. Crea un schema TypeScript y una migración SQL para el nuevo dominio
 7. Regenera el `README.md` con la información del fork
 8. Ejecuta `bun install`
-9. Crea el commit inicial (`chore: init [nombre] — fork de BaseForge SaaS`)
+9. Crea el commit inicial (`chore: init [nombre] — fork de EduOne`)
 
 ## Módulos opcionales futuros
 
@@ -2164,9 +2164,9 @@ Git para el resto.
 Modelo híbrido:
 
 ```text
-@baseforge/shared       → v0.1.0 (público, npm)
-@baseforge/validation   → v0.1.0 (público, npm)
-@baseforge/api-client   → v0.1.0 (público, npm)
+@eduone/shared       → v0.1.0 (público, npm)
+@eduone/validation   → v0.1.0 (público, npm)
+@eduone/api-client   → v0.1.0 (público, npm)
 apps/*, database/*      → Plantilla Git (merge via upstream)
 ```
 

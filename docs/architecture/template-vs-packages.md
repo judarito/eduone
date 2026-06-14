@@ -6,11 +6,11 @@
 
 ## Concepto
 
-Para que los forks puedan recibir actualizaciones de BaseForge sin perder sus cambios,
+Para que los forks puedan recibir actualizaciones de Eduone sin perder sus cambios,
 dividimos el proyecto en dos categorías:
 
 ```
-BaseForge SaaS
+EduOne
 ├── PLANTILLA (cambia con el tiempo)
 │   ├── apps/api/         ← Módulos base (auth, users, roles, etc.)
 │   ├── apps/web/         ← Layouts, componentes base, vistas
@@ -20,12 +20,12 @@ BaseForge SaaS
 │   └── docs/             ← Documentación
 │
 └── PAQUETES (versionados independientemente)
-    ├── @baseforge/shared     → Tipos e interfaces
-    ├── @baseforge/validation → Schemas Zod
-    ├── @baseforge/api-client → Cliente HTTP tipado
-    ├── @baseforge/auth       → Lógica de autenticación
-    ├── @baseforge/ui-web     → Componentes UI web
-    └── @baseforge/ui-mobile  → Componentes UI mobile
+    ├── @eduone/shared     → Tipos e interfaces
+    ├── @eduone/validation → Schemas Zod
+    ├── @eduone/api-client → Cliente HTTP tipado
+    ├── @eduone/auth       → Lógica de autenticación
+    ├── @eduone/ui-web     → Componentes UI web
+    └── @eduone/ui-mobile  → Componentes UI mobile
 ```
 
 ---
@@ -75,12 +75,12 @@ como dependencias. Esto permite:
 
 | Paquete | Versión | Dependencias | Ámbito |
 |---|---|---|---|
-| `@baseforge/shared` | `0.1.0` | — | Tipos e interfaces |
-| `@baseforge/validation` | `0.1.0` | zod | Schemas Zod |
-| `@baseforge/api-client` | `0.1.0` | shared, validation | Cliente HTTP |
-| `@baseforge/auth` | `0.1.0` | — | Lógica de auth |
-| `@baseforge/ui-web` | `0.1.0` | — | UI web |
-| `@baseforge/ui-mobile` | `0.1.0` | — | UI mobile |
+| `@eduone/shared` | `0.1.0` | — | Tipos e interfaces |
+| `@eduone/validation` | `0.1.0` | zod | Schemas Zod |
+| `@eduone/api-client` | `0.1.0` | shared, validation | Cliente HTTP |
+| `@eduone/auth` | `0.1.0` | — | Lógica de auth |
+| `@eduone/ui-web` | `0.1.0` | — | UI web |
+| `@eduone/ui-mobile` | `0.1.0` | — | UI mobile |
 
 ### Estrategia de publicación
 
@@ -93,7 +93,7 @@ npm publish --access public
 # package.json del fork:
 {
   "dependencies": {
-    "@baseforge/shared": "^0.1.0"
+    "@eduone/shared": "^0.1.0"
   }
 }
 ```
@@ -104,11 +104,11 @@ npm publish --access public
 
 ```mermaid
 graph TD
-    A[BaseForge libera v1.1.0] --> B{¿Hay cambios en paquetes?}
+    A[Eduone libera v1.1.0] --> B{¿Hay cambios en paquetes?}
     B -->|Sí| C[Publicar nuevas versiones a npm]
     B -->|No| D[Saltar]
     C --> E{Fork necesita actualizar?}
-    E -->|Sí| F[bun update @baseforge/shared]
+    E -->|Sí| F[bun update @eduone/shared]
     E -->|No| G[Omitir]
     A --> H{¿Hay cambios en plantilla?}
     H -->|Sí| I[git merge upstream/develop]

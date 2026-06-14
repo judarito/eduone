@@ -1,4 +1,4 @@
-# Seeds — BaseForge SaaS
+# Seeds — EduOne
 
 > **BF-3118** — Versión 1.0 — 2026-06-14
 
@@ -12,17 +12,17 @@ Los seeds crean los datos mínimos necesarios para que la aplicación funcione d
 
 ## Seed actual
 
-`database/seeds/002_baseforge_seed_data.sql` contiene:
+`database/seeds/002_eduone_seed_data.sql` contiene:
 
 ### Superadmin
 | Campo | Valor |
 |---|---|
-| Email | `superadmin@baseforge.local` |
+| Email | `superadmin@eduone.local` |
 | Password | `SuperAdmin123!` |
 | Rol | `SUPER_ADMIN` |
 
 ### Tenants de demostración
-- `baseforge` — Demo tenant para pruebas
+- `eduone` — Demo tenant para pruebas
 
 ### Roles del sistema
 - `TENANT_ADMIN` — Administrador del tenant

@@ -1,5 +1,5 @@
 /**
- * Web Performance Measurement — BaseForge SaaS Fase 30
+ * Web Performance Measurement — EduOne Fase 30
  *
  * Mide tiempos de carga de la aplicación web usando Puppeteer/Playwright.
  *
@@ -118,7 +118,7 @@ function formatBytes(bytes: number): string {
 
 async function main() {
   console.log(`\n${"=".repeat(70)}`);
-  console.log("  BaseForge SaaS — Medición de Rendimiento Web");
+  console.log("  EduOne — Medición de Rendimiento Web");
   console.log(`  Web: ${BASE_URL}  |  API: ${API_URL}`);
   console.log(`${"=".repeat(70)}\n`);
 

@@ -51,7 +51,7 @@ describe("LoginView Component Suite", () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByPlaceholderText("superadmin@baseforge.local")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("superadmin@eduone.local")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("••••••••••••")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Iniciar Sesión/i })).toBeInTheDocument();
   });
@@ -66,7 +66,7 @@ describe("LoginView Component Suite", () => {
       </MemoryRouter>
     );
 
-    const emailInput = screen.getByPlaceholderText("superadmin@baseforge.local");
+    const emailInput = screen.getByPlaceholderText("superadmin@eduone.local");
     const passwordInput = screen.getByPlaceholderText("••••••••••••");
     const submitBtn = screen.getByRole("button", { name: /Iniciar Sesión/i });
 
@@ -94,17 +94,17 @@ describe("LoginView Component Suite", () => {
       </MemoryRouter>
     );
 
-    const emailInput = screen.getByPlaceholderText("superadmin@baseforge.local");
+    const emailInput = screen.getByPlaceholderText("superadmin@eduone.local");
     const passwordInput = screen.getByPlaceholderText("••••••••••••");
     const submitBtn = screen.getByRole("button", { name: /Iniciar Sesión/i });
 
-    fireEvent.change(emailInput, { target: { value: "superadmin@baseforge.local" } });
+    fireEvent.change(emailInput, { target: { value: "superadmin@eduone.local" } });
     fireEvent.change(passwordInput, { target: { value: "CorrectPassword123!" } });
     fireEvent.click(submitBtn);
 
     await waitFor(() => {
       expect(apiPostMock).toHaveBeenCalledWith("/auth/login", {
-        email: "superadmin@baseforge.local",
+        email: "superadmin@eduone.local",
         password: "CorrectPassword123!",
       });
       expect(mockLogin).toHaveBeenCalledWith("valid_mock_jwt_token");

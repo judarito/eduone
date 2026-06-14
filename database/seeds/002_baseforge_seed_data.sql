@@ -1,11 +1,11 @@
 -- =============================================================================
--- BaseForge SaaS
+-- EduOne
 -- Datos base / Seed inicial
 -- Versión: 002
 -- Fecha: 2026-06-13
 --
 -- Requiere:
---   001_baseforge_initial_migration.sql
+--   001_eduone_initial_migration.sql
 --
 -- OBJETIVO
 --   Crear datos mínimos para ejecutar y probar la aplicación:
@@ -27,15 +27,15 @@
 -- CREDENCIALES PARA UNA BASE NUEVA
 --
 --   Superadmin
---     Usuario:    superadmin@baseforge.local
+--     Usuario:    superadmin@eduone.local
 --     Contraseña: ChangeMe.SuperAdmin.2026!
 --
 --   Administrador del tenant demo
---     Usuario:    admin@demo.baseforge.local
+--     Usuario:    admin@demo.eduone.local
 --     Contraseña: ChangeMe.TenantAdmin.2026!
 --
 --   Usuario estándar del tenant demo
---     Usuario:    user@demo.baseforge.local
+--     Usuario:    user@demo.eduone.local
 --     Contraseña: ChangeMe.TenantUser.2026!
 --
 -- Todos los usuarios quedan con must_change_password = true.
@@ -50,7 +50,7 @@
 --
 -- EJECUCIÓN
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
---     -f 002_baseforge_seed_data.sql
+--     -f 002_eduone_seed_data.sql
 -- =============================================================================
 
 BEGIN;
@@ -91,11 +91,11 @@ INSERT INTO app.platform_users (
 VALUES
 (
     '00000000-0000-4000-8000-000000000001',
-    'superadmin@baseforge.local',
+    'superadmin@eduone.local',
     crypt('ChangeMe.SuperAdmin.2026!', gen_salt('bf', 12)),
     'Super',
     'Administrador',
-    'Superadministrador BaseForge',
+    'Superadministrador Eduone',
     'ACTIVE',
     'es-CO',
     'America/Bogota',
@@ -105,7 +105,7 @@ VALUES
 ),
 (
     '00000000-0000-4000-8000-000000000002',
-    'admin@demo.baseforge.local',
+    'admin@demo.eduone.local',
     crypt('ChangeMe.TenantAdmin.2026!', gen_salt('bf', 12)),
     'Administrador',
     'Demo',
@@ -119,7 +119,7 @@ VALUES
 ),
 (
     '00000000-0000-4000-8000-000000000003',
-    'user@demo.baseforge.local',
+    'user@demo.eduone.local',
     crypt('ChangeMe.TenantUser.2026!', gen_salt('bf', 12)),
     'Usuario',
     'Demo',
@@ -170,8 +170,8 @@ SELECT
     '10000000-0000-4000-8000-000000000001',
     'DEMO',
     'demo',
-    'BaseForge Demo S.A.S.',
-    'BaseForge Demo',
+    'Eduone Demo S.A.S.',
+    'Eduone Demo',
     '900000000-1',
     'CO',
     'COP',
@@ -179,12 +179,12 @@ SELECT
     'es-CO',
     'ACTIVE',
     '#2563EB',
-    'admin@demo.baseforge.local',
+    'admin@demo.eduone.local',
     '{"seed": true, "environment": "DEMO"}'::jsonb,
     u.id,
     u.id
 FROM app.platform_users u
-WHERE u.email = 'superadmin@baseforge.local'
+WHERE u.email = 'superadmin@eduone.local'
 ON CONFLICT (code)
 DO UPDATE SET
     slug = EXCLUDED.slug,
@@ -223,9 +223,9 @@ SELECT
     sa.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'admin@demo.baseforge.local'
+    ON u.email = 'admin@demo.eduone.local'
 JOIN app.platform_users sa
-    ON sa.email = 'superadmin@baseforge.local'
+    ON sa.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (tenant_id, user_id)
 DO UPDATE SET
@@ -252,9 +252,9 @@ SELECT
     admin_user.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'user@demo.baseforge.local'
+    ON u.email = 'user@demo.eduone.local'
 JOIN app.platform_users admin_user
-    ON admin_user.email = 'admin@demo.baseforge.local'
+    ON admin_user.email = 'admin@demo.eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (tenant_id, user_id)
 DO UPDATE SET
@@ -387,7 +387,7 @@ SELECT
     u.id,
     u.id
 FROM app.platform_users u
-WHERE u.email = 'superadmin@baseforge.local'
+WHERE u.email = 'superadmin@eduone.local'
   AND NOT EXISTS (
       SELECT 1
       FROM app.roles r
@@ -437,7 +437,7 @@ SELECT
     u.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND NOT EXISTS (
       SELECT 1
@@ -474,7 +474,7 @@ SELECT
     u.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND NOT EXISTS (
       SELECT 1
@@ -520,7 +520,7 @@ SELECT
 FROM app.roles r
 CROSS JOIN app.permissions p
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE r.tenant_id IS NULL
   AND r.code = 'SUPER_ADMIN'
 ON CONFLICT (role_id, permission_id)
@@ -541,7 +541,7 @@ JOIN app.tenants t
     ON t.id = r.tenant_id
 CROSS JOIN app.permissions p
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND r.code = 'TENANT_ADMIN'
   AND p.scope IN ('TENANT', 'BOTH')
@@ -570,7 +570,7 @@ JOIN app.permissions p
         'notifications.update'
     )
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND r.code = 'TENANT_USER'
 ON CONFLICT (role_id, permission_id)
@@ -595,7 +595,7 @@ FROM app.platform_users super_user
 JOIN app.roles r
     ON r.tenant_id IS NULL
    AND r.code = 'SUPER_ADMIN'
-WHERE super_user.email = 'superadmin@baseforge.local'
+WHERE super_user.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 INSERT INTO app.user_roles (
@@ -611,9 +611,9 @@ SELECT
     super_user.id
 FROM app.tenants t
 JOIN app.platform_users tenant_admin
-    ON tenant_admin.email = 'admin@demo.baseforge.local'
+    ON tenant_admin.email = 'admin@demo.eduone.local'
 JOIN app.platform_users super_user
-    ON super_user.email = 'superadmin@baseforge.local'
+    ON super_user.email = 'superadmin@eduone.local'
 JOIN app.roles r
     ON r.tenant_id = t.id
    AND r.code = 'TENANT_ADMIN'
@@ -633,9 +633,9 @@ SELECT
     tenant_admin.id
 FROM app.tenants t
 JOIN app.platform_users tenant_user
-    ON tenant_user.email = 'user@demo.baseforge.local'
+    ON tenant_user.email = 'user@demo.eduone.local'
 JOIN app.platform_users tenant_admin
-    ON tenant_admin.email = 'admin@demo.baseforge.local'
+    ON tenant_admin.email = 'admin@demo.eduone.local'
 JOIN app.roles r
     ON r.tenant_id = t.id
    AND r.code = 'TENANT_USER'
@@ -697,7 +697,7 @@ FROM (
     sort_order
 )
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT (code)
 DO UPDATE SET
     name = EXCLUDED.name,
@@ -898,7 +898,7 @@ FROM app.tenants t
 JOIN app.plans p
     ON p.code = 'PRO'
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (id)
 DO UPDATE SET
@@ -939,7 +939,7 @@ SELECT
     u.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 CROSS JOIN (
     VALUES
         ('users.active'::citext,         25::bigint,          80::numeric, 'NONE'::varchar),
@@ -983,11 +983,11 @@ SELECT
     u.id
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 CROSS JOIN (
     VALUES
-        ('general.app_name'::citext,                 'general'::varchar,      '"BaseForge Demo"'::jsonb,       'STRING'::varchar,  true,  'Nombre visible de la aplicación.'::text),
-        ('general.company_name'::citext,             'general'::varchar,      '"BaseForge Demo S.A.S."'::jsonb,'STRING'::varchar,  true,  'Nombre de la organización.'::text),
+        ('general.app_name'::citext,                 'general'::varchar,      '"Eduone Demo"'::jsonb,       'STRING'::varchar,  true,  'Nombre visible de la aplicación.'::text),
+        ('general.company_name'::citext,             'general'::varchar,      '"Eduone Demo S.A.S."'::jsonb,'STRING'::varchar,  true,  'Nombre de la organización.'::text),
         ('branding.primary_color'::citext,           'branding'::varchar,     '"#2563EB"'::jsonb,              'STRING'::varchar,  true,  'Color principal.'::text),
         ('branding.logo_url'::citext,                'branding'::varchar,     'null'::jsonb,                   'STRING'::varchar,  true,  'URL del logo.'::text),
         ('localization.country'::citext,             'localization'::varchar, '"CO"'::jsonb,                   'STRING'::varchar,  true,  'Código de país.'::text),
@@ -1088,7 +1088,7 @@ FROM (
 LEFT JOIN app.permissions p
     ON p.code = values_to_apply.permission_code
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 -- Hijos de administración de plataforma.
@@ -1149,7 +1149,7 @@ JOIN app.menus parent_menu
 LEFT JOIN app.permissions p
     ON p.code = values_to_apply.permission_code
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 -- Hijos de seguridad.
@@ -1214,7 +1214,7 @@ JOIN app.menus parent_menu
 LEFT JOIN app.permissions p
     ON p.code = values_to_apply.permission_code
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 -- Hijos de administración del tenant.
@@ -1278,7 +1278,7 @@ JOIN app.menus parent_menu
 LEFT JOIN app.permissions p
     ON p.code = values_to_apply.permission_code
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 -- Hijos de integraciones.
@@ -1340,7 +1340,7 @@ JOIN app.menus parent_menu
 LEFT JOIN app.permissions p
     ON p.code = values_to_apply.permission_code
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 ON CONFLICT DO NOTHING;
 
 -- Actualizar propiedades editables de los menús ya existentes.
@@ -1403,7 +1403,7 @@ SELECT
 FROM app.roles r
 CROSS JOIN app.menus m
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE r.tenant_id IS NULL
   AND r.code = 'SUPER_ADMIN'
   AND m.tenant_id IS NULL
@@ -1430,7 +1430,7 @@ JOIN app.tenants t
     ON t.id = r.tenant_id
 CROSS JOIN app.menus m
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND r.code = 'TENANT_ADMIN'
   AND m.tenant_id IS NULL
@@ -1463,7 +1463,7 @@ JOIN app.menus m
         'tenant.notifications'
     )
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
   AND r.code = 'TENANT_USER'
   AND m.tenant_id IS NULL
@@ -1490,13 +1490,13 @@ SELECT
     t.id,
     u.id,
     'WELCOME',
-    'Bienvenido a BaseForge Demo',
+    'Bienvenido a Eduone Demo',
     'El tenant de demostración fue configurado correctamente.',
     '{"route": "/app", "seed": true}'::jsonb,
     'NORMAL'
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'admin@demo.baseforge.local'
+    ON u.email = 'admin@demo.eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (id)
 DO NOTHING;
@@ -1516,13 +1516,13 @@ SELECT
     t.id,
     u.id,
     'WELCOME',
-    'Bienvenido a BaseForge Demo',
+    'Bienvenido a Eduone Demo',
     'Tu cuenta de usuario estándar está lista.',
     '{"route": "/app/profile", "seed": true}'::jsonb,
     'NORMAL'
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'user@demo.baseforge.local'
+    ON u.email = 'user@demo.eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (id)
 DO NOTHING;
@@ -1556,11 +1556,11 @@ SELECT
         'plan', 'PRO',
         'users', 2
     ),
-    '{"seed": true, "script": "002_baseforge_seed_data.sql"}'::jsonb,
+    '{"seed": true, "script": "002_eduone_seed_data.sql"}'::jsonb,
     '80000000-0000-4000-8000-000000000002'
 FROM app.tenants t
 JOIN app.platform_users u
-    ON u.email = 'superadmin@baseforge.local'
+    ON u.email = 'superadmin@eduone.local'
 WHERE t.code = 'DEMO'
 ON CONFLICT (id)
 DO NOTHING;
@@ -1582,9 +1582,9 @@ BEGIN
     INTO v_user_count
     FROM app.platform_users
     WHERE email IN (
-        'superadmin@baseforge.local',
-        'admin@demo.baseforge.local',
-        'user@demo.baseforge.local'
+        'superadmin@eduone.local',
+        'admin@demo.eduone.local',
+        'user@demo.eduone.local'
     )
       AND deleted_at IS NULL;
 
@@ -1679,9 +1679,9 @@ SELECT
     u.must_change_password
 FROM app.platform_users u
 WHERE u.email IN (
-    'superadmin@baseforge.local',
-    'admin@demo.baseforge.local',
-    'user@demo.baseforge.local'
+    'superadmin@eduone.local',
+    'admin@demo.eduone.local',
+    'user@demo.eduone.local'
 )
 ORDER BY u.email;
 
@@ -1721,11 +1721,11 @@ ORDER BY r.code;
 -- SET
 --     password_hash = crypt(
 --         CASE email
---             WHEN 'superadmin@baseforge.local'
+--             WHEN 'superadmin@eduone.local'
 --                 THEN 'ChangeMe.SuperAdmin.2026!'
---             WHEN 'admin@demo.baseforge.local'
+--             WHEN 'admin@demo.eduone.local'
 --                 THEN 'ChangeMe.TenantAdmin.2026!'
---             WHEN 'user@demo.baseforge.local'
+--             WHEN 'user@demo.eduone.local'
 --                 THEN 'ChangeMe.TenantUser.2026!'
 --         END,
 --         gen_salt('bf', 12)
@@ -1735,8 +1735,8 @@ ORDER BY r.code;
 --     token_version = token_version + 1,
 --     updated_at = now()
 -- WHERE email IN (
---     'superadmin@baseforge.local',
---     'admin@demo.baseforge.local',
---     'user@demo.baseforge.local'
+--     'superadmin@eduone.local',
+--     'admin@demo.eduone.local',
+--     'user@demo.eduone.local'
 -- );
 -- =============================================================================

@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "baseforge",
+      "name": "eduone",
       "dependencies": {
         "drizzle-orm": "^0.45.2",
         "postgres": "^3.4.9",
@@ -18,14 +18,14 @@
       },
     },
     "apps/api": {
-      "name": "@baseforge/api",
+      "name": "@eduone/api",
       "version": "0.0.1",
       "dependencies": {
         "@aws-sdk/client-s3": "^3.1068.0",
         "@aws-sdk/s3-request-presigner": "^3.1068.0",
         "@azure/storage-blob": "^12.32.0",
-        "@baseforge/shared": "workspace:*",
-        "@baseforge/validation": "workspace:*",
+        "@eduone/shared": "workspace:*",
+        "@eduone/validation": "workspace:*",
         "@hono/swagger-ui": "^0.6.1",
         "hono": "^4.4.2",
         "pino": "^9.1.0",
@@ -37,10 +37,10 @@
       },
     },
     "apps/mobile": {
-      "name": "@baseforge/mobile",
+      "name": "@eduone/mobile",
       "version": "0.0.1",
       "dependencies": {
-        "@baseforge/api-client": "workspace:*",
+        "@eduone/api-client": "workspace:*",
         "expo": "~51.0.0",
         "expo-router": "~3.5.0",
         "expo-secure-store": "~13.0.2",
@@ -58,10 +58,10 @@
       },
     },
     "apps/web": {
-      "name": "@baseforge/web",
+      "name": "@eduone/web",
       "version": "0.0.1",
       "dependencies": {
-        "@baseforge/api-client": "workspace:*",
+        "@eduone/api-client": "workspace:*",
         "@tanstack/react-query": "^5.28.9",
         "lucide-react": "^0.363.0",
         "react": "^18.2.0",
@@ -84,19 +84,19 @@
       },
     },
     "packages/api-client": {
-      "name": "@baseforge/api-client",
+      "name": "@eduone/api-client",
       "version": "1.0.0",
       "dependencies": {
-        "@baseforge/shared": "workspace:*",
-        "@baseforge/validation": "workspace:*",
+        "@eduone/shared": "workspace:*",
+        "@eduone/validation": "workspace:*",
       },
     },
     "packages/shared": {
-      "name": "@baseforge/shared",
+      "name": "@eduone/shared",
       "version": "1.0.0",
     },
     "packages/validation": {
-      "name": "@baseforge/validation",
+      "name": "@eduone/validation",
       "version": "1.0.0",
       "dependencies": {
         "zod": "^3.23.8",
@@ -460,17 +460,17 @@
 
     "@babel/types": ["@babel/types@7.29.7", "", { "dependencies": { "@babel/helper-string-parser": "^7.29.7", "@babel/helper-validator-identifier": "^7.29.7" } }, "sha512-4zBIxpPzowiZpusoFkyGVwakdRJUyuH5PxQ/PrqghfdFWWasvnCdPfQXHrenDai+gyLARulZjZowCOj6fjT4pA=="],
 
-    "@baseforge/api": ["@baseforge/api@workspace:apps/api"],
+    "@eduone/api": ["@eduone/api@workspace:apps/api"],
 
-    "@baseforge/api-client": ["@baseforge/api-client@workspace:packages/api-client"],
+    "@eduone/api-client": ["@eduone/api-client@workspace:packages/api-client"],
 
-    "@baseforge/mobile": ["@baseforge/mobile@workspace:apps/mobile"],
+    "@eduone/mobile": ["@eduone/mobile@workspace:apps/mobile"],
 
-    "@baseforge/shared": ["@baseforge/shared@workspace:packages/shared"],
+    "@eduone/shared": ["@eduone/shared@workspace:packages/shared"],
 
-    "@baseforge/validation": ["@baseforge/validation@workspace:packages/validation"],
+    "@eduone/validation": ["@eduone/validation@workspace:packages/validation"],
 
-    "@baseforge/web": ["@baseforge/web@workspace:apps/web"],
+    "@eduone/web": ["@eduone/web@workspace:apps/web"],
 
     "@bcoe/v8-coverage": ["@bcoe/v8-coverage@0.2.3", "", {}, "sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw=="],
 
@@ -2620,7 +2620,7 @@
 
     "@babel/traverse/@babel/code-frame": ["@babel/code-frame@7.29.7", "", { "dependencies": { "@babel/helper-validator-identifier": "^7.29.7", "js-tokens": "^4.0.0", "picocolors": "^1.1.1" } }, "sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw=="],
 
-    "@baseforge/mobile/typescript": ["typescript@5.3.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-pXWcraxM0uxAS+tN0AG/BF2TyqmHO014Z070UsJ+pFvYuRSq8KH8DmWpnbXe0pEPDHXZV3FcAbJkijJ5oNEnWw=="],
+    "@eduone/mobile/typescript": ["typescript@5.3.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-pXWcraxM0uxAS+tN0AG/BF2TyqmHO014Z070UsJ+pFvYuRSq8KH8DmWpnbXe0pEPDHXZV3FcAbJkijJ5oNEnWw=="],
 
     "@esbuild-kit/core-utils/esbuild": ["esbuild@0.18.20", "", { "optionalDependencies": { "@esbuild/android-arm": "0.18.20", "@esbuild/android-arm64": "0.18.20", "@esbuild/android-x64": "0.18.20", "@esbuild/darwin-arm64": "0.18.20", "@esbuild/darwin-x64": "0.18.20", "@esbuild/freebsd-arm64": "0.18.20", "@esbuild/freebsd-x64": "0.18.20", "@esbuild/linux-arm": "0.18.20", "@esbuild/linux-arm64": "0.18.20", "@esbuild/linux-ia32": "0.18.20", "@esbuild/linux-loong64": "0.18.20", "@esbuild/linux-mips64el": "0.18.20", "@esbuild/linux-ppc64": "0.18.20", "@esbuild/linux-riscv64": "0.18.20", "@esbuild/linux-s390x": "0.18.20", "@esbuild/linux-x64": "0.18.20", "@esbuild/netbsd-x64": "0.18.20", "@esbuild/openbsd-x64": "0.18.20", "@esbuild/sunos-x64": "0.18.20", "@esbuild/win32-arm64": "0.18.20", "@esbuild/win32-ia32": "0.18.20", "@esbuild/win32-x64": "0.18.20" }, "bin": { "esbuild": "bin/esbuild" } }, "sha512-ceqxoedUrcayh7Y7ZX6NdbbDzGROiyVBgC4PriJThBKSVPWnnFHZAkfI1lJT8QFkOwH4qOS2SJkS4wvpGl8BpA=="],
 

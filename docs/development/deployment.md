@@ -1,4 +1,4 @@
-# Despliegue — BaseForge SaaS
+# Despliegue — EduOne
 
 > **BF-3121** — Versión 1.0 — 2026-06-14
 
@@ -9,9 +9,9 @@
 | Ambiente | Propósito | URL ejemplo |
 |---|---|---|
 | Local | Desarrollo | `http://localhost:3000` |
-| Development | Integración | `https://dev.baseforge.app` |
-| Staging | Pre-producción | `https://staging.baseforge.app` |
-| Production | Producción | `https://app.baseforge.app` |
+| Development | Integración | `https://dev.eduone.app` |
+| Staging | Pre-producción | `https://staging.eduone.app` |
+| Production | Producción | `https://app.eduone.app` |
 
 ---
 
@@ -29,7 +29,7 @@
 
 ```bash
 # Build
-bun run build --filter=@baseforge/api
+bun run build --filter=@eduone/api
 
 # Iniciar
 cd apps/api
@@ -47,7 +47,7 @@ Ver [Guía de variables de entorno](./environment-variables.md).
 ### Build
 
 ```bash
-bun run build --filter=@baseforge/web
+bun run build --filter=@eduone/web
 # Genera: apps/web/dist/
 ```
 
@@ -93,8 +93,8 @@ eas submit
 
 ```bash
 # Backup manual
-pg_dump -U baseforge baseforge > backup_$(date +%Y%m%d).sql
+pg_dump -U eduone eduone > backup_$(date +%Y%m%d).sql
 
 # Restaurar
-psql -U baseforge baseforge < backup.sql
+psql -U eduone eduone < backup.sql
 ```

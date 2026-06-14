@@ -16,7 +16,7 @@ for (const user of users) {
 }
 ```
 
-## Patrones identificados en BaseForge
+## Patrones identificados en Eduone
 
 ### 1. ⚠️ Resolución de permisos por usuario
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 /**
- * BaseForge SaaS — Actualización Automática desde Plantilla (Fase 33)
+ * EduOne — Actualización Automática desde Plantilla (Fase 33)
  *
  * Automatiza el proceso de actualizar un fork con los últimos cambios de la
- * plantilla BaseForge.
+ * plantilla Eduone.
  *
  * Uso:
  *   bun run scripts/update-from-template.ts
@@ -15,7 +15,7 @@
  *   --skip-packages   No actualizar paquetes npm
  *
  * Requisitos:
- *   - Tener configurado el remote 'upstream' apuntando al repo BaseForge
+ *   - Tener configurado el remote 'upstream' apuntando al repo Eduone
  *   - Estar en la rama 'develop' (o la que se quiera actualizar)
  */
 
@@ -78,7 +78,7 @@ async function main(): Promise<void> {
   const args = parseArgs();
 
   console.log(`\n${"═".repeat(60)}`);
-  console.log(`  🚀 BaseForge — Actualización desde Plantilla`);
+  console.log(`  🚀 Eduone — Actualización desde Plantilla`);
   console.log(`  ${args.dryRun ? "(DRY RUN — no se ejecutarán cambios)" : ""}`);
   console.log(`${"═".repeat(60)}\n`);
 
@@ -91,7 +91,7 @@ async function main(): Promise<void> {
   const hasUpstream = await $`git remote get-url upstream`.quiet().then(() => true).catch(() => false);
   if (!hasUpstream) {
     log("error", "Remote 'upstream' no configurado.");
-    log("info", "Configúralo con: git remote add upstream https://github.com/tu-org/baseforge.git");
+    log("info", "Configúralo con: git remote add upstream https://github.com/tu-org/eduone.git");
     process.exit(1);
   }
 
@@ -136,9 +136,9 @@ async function main(): Promise<void> {
 
   // 5. Actualizar paquetes npm
   if (!args.skipPackages) {
-    log("step", "Actualizando paquetes npm (@baseforge/*)...");
+    log("step", "Actualizando paquetes npm (@eduone/*)...");
     const success = await runOrDry(
-      ["bun", "update", "@baseforge/shared", "@baseforge/validation", "@baseforge/api-client"],
+      ["bun", "update", "@eduone/shared", "@eduone/validation", "@eduone/api-client"],
       args.dryRun
     );
     if (success) log("info", "Paquetes actualizados");

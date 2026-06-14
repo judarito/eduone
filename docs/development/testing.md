@@ -1,4 +1,4 @@
-# Pruebas — BaseForge SaaS
+# Pruebas — EduOne
 
 > **BF-3119** — Versión 1.0 — 2026-06-14
 
@@ -23,10 +23,10 @@
 bun run test
 
 # Solo API
-bun run test --filter=@baseforge/api
+bun run test --filter=@eduone/api
 
 # Solo web
-bun run test --filter=@baseforge/web
+bun run test --filter=@eduone/web
 
 # Modo watch
 bun run test --watch

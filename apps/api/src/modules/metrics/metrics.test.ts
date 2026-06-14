@@ -31,11 +31,11 @@ describe("Metrics & Observability Suite", () => {
   test("Debería retornar formato compatible con Prometheus", async () => {
     const body = await metricsService.getMetricsPrometheus();
     
-    expect(body).toContain("# HELP baseforge_api_requests_total");
-    expect(body).toContain("# TYPE baseforge_api_requests_total");
-    expect(body).toContain("baseforge_api_requests_total 4");
-    expect(body).toContain("baseforge_api_errors_total 2");
-    expect(body).toContain("baseforge_database_latency_ms");
+    expect(body).toContain("# HELP eduone_api_requests_total");
+    expect(body).toContain("# TYPE eduone_api_requests_total");
+    expect(body).toContain("eduone_api_requests_total 4");
+    expect(body).toContain("eduone_api_errors_total 2");
+    expect(body).toContain("eduone_database_latency_ms");
   });
 
   test("Endpoint /health debería retornar datos de salud y memoria", async () => {
@@ -66,6 +66,6 @@ describe("Metrics & Observability Suite", () => {
     expect(res.headers.get("Content-Type")).toContain("text/plain");
 
     const text = await res.text();
-    expect(text).toContain("baseforge_api_requests_total");
+    expect(text).toContain("eduone_api_requests_total");
   });
 });

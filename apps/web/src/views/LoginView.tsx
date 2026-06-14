@@ -50,7 +50,7 @@ export default function LoginView() {
       <div className="login-card animate-fade-in">
         <div className="brand" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>
           <div className="brand-icon">BF</div>
-          <span>BaseForge SaaS</span>
+          <span>EduOne</span>
         </div>
         <h2 style={{ textAlign: "center", marginBottom: "2rem", fontWeight: 700 }}>Consola Superadmin</h2>
 
@@ -63,7 +63,7 @@ export default function LoginView() {
 
         <form onSubmit={handleSubmit} className="form-group">
           <label>Correo Electrónico</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="superadmin@baseforge.local" required />
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="superadmin@eduone.local" required />
           <label>Contraseña</label>
           <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="••••••••••••" required />
           <button type="submit" className="btn btn-primary" style={{ width: "100%", marginTop: "1rem" }} disabled={loading}>
@@ -108,7 +108,7 @@ export function ForgotPasswordView() {
       <div className="login-card animate-fade-in">
         <div className="brand" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>
           <div className="brand-icon">BF</div>
-          <span>BaseForge SaaS</span>
+          <span>EduOne</span>
         </div>
         <h2 style={{ textAlign: "center", marginBottom: "1rem", fontWeight: 700 }}>Recuperar Contraseña</h2>
         <p style={{ textAlign: "center", color: "var(--text-muted, #64748b)", fontSize: "0.875rem", marginBottom: "2rem" }}>
@@ -165,7 +165,7 @@ export function ResetPasswordView() {
       <div className="login-card animate-fade-in">
         <div className="brand" style={{ justifyContent: "center", marginBottom: "1.5rem" }}>
           <div className="brand-icon">BF</div>
-          <span>BaseForge SaaS</span>
+          <span>EduOne</span>
         </div>
         <h2 style={{ textAlign: "center", marginBottom: "1rem", fontWeight: 700 }}>Nueva Contraseña</h2>
         <p style={{ textAlign: "center", color: "var(--text-muted, #64748b)", fontSize: "0.875rem", marginBottom: "2rem" }}>

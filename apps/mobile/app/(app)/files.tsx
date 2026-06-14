@@ -114,7 +114,7 @@ export default function FilesScreen() {
     }
     try {
       await Share.share({
-        message: `Accede a mi archivo seguro en BaseForge: ${url}`,
+        message: `Accede a mi archivo seguro en Eduone: ${url}`,
       });
     } catch (error) {
       console.log(error);

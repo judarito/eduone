@@ -1,5 +1,5 @@
 {
-  "name": "baseforge",
+  "name": "eduone",
   "private": true,
   "workspaces": [
     "apps/*",

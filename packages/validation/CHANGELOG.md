@@ -1,4 +1,4 @@
-# Changelog — @baseforge/validation
+# Changelog — @eduone/validation
 
 > **BF-3304**
 

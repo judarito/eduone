@@ -1,4 +1,4 @@
-# Release v1.0.0 — BaseForge SaaS
+# Release v1.0.0 — EduOne
 
 > **Fecha:** 2026-06-14  
 > **Estado:** ✅ Release Candidate  
@@ -8,7 +8,7 @@
 
 ## Resumen
 
-Primera versión estable de BaseForge SaaS — plataforma multitenant reutilizable
+Primera versión estable de EduOne — plataforma multitenant reutilizable
 para crear aplicaciones SaaS con web, mobile y API.
 
 ## Funcionalidades incluidas
@@ -38,7 +38,7 @@ para crear aplicaciones SaaS con web, mobile y API.
 | BF-3419 | Layout mobile | ⚠️ | Básico implementado (pantallas principales) |
 | BF-3420 | AppListView web | ✅ | Listado paginado universal |
 | BF-3421 | AppListView mobile | ⚠️ | Implementación básica |
-| BF-3422 | SDK compartido | ✅ | @baseforge/shared, validation, api-client |
+| BF-3422 | SDK compartido | ✅ | @eduone/shared, validation, api-client |
 
 ### ✅ Técnico (BF-3430 a BF-3443)
 
@@ -92,13 +92,13 @@ git checkout main
 git merge develop
 
 # 4. Crear tag
-git tag -a v1.0.0 -m "Release v1.0.0 — BaseForge SaaS"
+git tag -a v1.0.0 -m "Release v1.0.0 — EduOne"
 
 # 5. Pushear
 git push origin main --tags
 
 # 6. Crear GitHub Release
-open https://github.com/tu-org/baseforge/releases/new
+open https://github.com/tu-org/eduone/releases/new
 ```
 
 ---

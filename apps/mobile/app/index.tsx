@@ -9,7 +9,7 @@ export default function Home() {
         <View style={styles.logoBadge}>
           <Text style={styles.logoText}>BF</Text>
         </View>
-        <Text style={styles.title}>BaseForge SaaS</Text>
+        <Text style={styles.title}>EduOne</Text>
         <Text style={styles.subtitle}>Inicializando espacio de trabajo...</Text>
         <ActivityIndicator size="large" color="#2563eb" style={{ marginTop: 30 }} />
       </View>

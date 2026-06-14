@@ -21,7 +21,7 @@ const client = postgres(env.DATABASE_URL, {
   idle_timeout: 30,
   connect_timeout: 15,
   max_lifetime: 60 * 30,
-  connection: { application_name: "baseforge-api" },
+  connection: { application_name: "eduone-api" },
   onnotice: () => {},
   transform: { undefined: null },
 });

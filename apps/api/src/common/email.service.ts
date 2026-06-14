@@ -32,13 +32,13 @@ class EmailService {
     const webUrl = process.env.WEB_URL || "http://localhost:5173";
     const resetUrl = `${webUrl}/reset-password?token=${token}`;
 
-    const subject = "Restablece tu contraseña - BaseForge SaaS";
-    const text = `Hola,\n\nRecibimos una solicitud para restablecer tu contraseña. Puedes hacerlo ingresando al siguiente enlace:\n\n${resetUrl}\n\nEste enlace expirará en 1 hora.\nSi no solicitaste este cambio, puedes ignorar este correo.\n\nSaludos,\nEl equipo de BaseForge`;
+    const subject = "Restablece tu contraseña - EduOne";
+    const text = `Hola,\n\nRecibimos una solicitud para restablecer tu contraseña. Puedes hacerlo ingresando al siguiente enlace:\n\n${resetUrl}\n\nEste enlace expirará en 1 hora.\nSi no solicitaste este cambio, puedes ignorar este correo.\n\nSaludos,\nEl equipo de Eduone`;
 
     const html = `
       <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e2e8f0; border-radius: 8px;">
         <h2 style="color: #0f172a; margin-bottom: 24px;">Restablecer contraseña</h2>
-        <p style="color: #334155; font-size: 16px; line-height: 24px;">Recibimos una solicitud para restablecer la contraseña de tu cuenta en BaseForge SaaS.</p>
+        <p style="color: #334155; font-size: 16px; line-height: 24px;">Recibimos una solicitud para restablecer la contraseña de tu cuenta en EduOne.</p>
         <p style="color: #334155; font-size: 16px; line-height: 24px; margin-bottom: 32px;">Haz clic en el siguiente botón para establecer una nueva contraseña:</p>
         <div style="text-align: center; margin-bottom: 32px;">
           <a href="${resetUrl}" style="background-color: #2563eb; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; font-weight: bold; display: inline-block;">Restablecer Contraseña</a>

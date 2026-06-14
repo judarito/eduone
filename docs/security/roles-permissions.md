@@ -1,4 +1,4 @@
-# Roles y Permisos — BaseForge SaaS
+# Roles y Permisos — EduOne
 
 > **BF-3109** — Versión 1.0 — 2026-06-14
 

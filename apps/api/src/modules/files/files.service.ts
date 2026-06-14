@@ -8,7 +8,7 @@ import { NotFoundError, ValidationError } from "../../common/errors";
 
 export class FilesService {
   private storage = StorageFactory.getProvider();
-  private defaultBucket = process.env.STORAGE_S3_BUCKET || "baseforge-uploads";
+  private defaultBucket = process.env.STORAGE_S3_BUCKET || "eduone-uploads";
 
   // 10 MB
   private MAX_SIZE_BYTES = 10 * 1024 * 1024;

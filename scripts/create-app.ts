@@ -1,8 +1,8 @@
 #!/usr/bin/env bun
 /**
- * BaseForge SaaS — Fork Generator (Fase 32)
+ * EduOne — Fork Generator (Fase 32)
  *
- * Crea un nuevo proyecto SaaS a partir de la plantilla BaseForge.
+ * Crea un nuevo proyecto SaaS a partir de la plantilla Eduone.
  *
  * Uso:
  *   bun run create-app --name mi-app --display-name "Mi App"
@@ -67,7 +67,7 @@ function parseArgs(): Args {
     displayName,
     slug: get("--slug") || name.toLowerCase().replace(/\s+/g, "-"),
     author: get("--author") || "",
-    description: get("--description") || `Fork de BaseForge SaaS — ${displayName}`,
+    description: get("--description") || `Fork de EduOne — ${displayName}`,
   };
 }
 
@@ -98,14 +98,14 @@ function validateNames(args: Args): void {
 // 3. Reemplazar en archivos (BF-3204, BF-3205)
 // ─────────────────────────────────────────────────────────────────────────────
 const REPLACEMENTS = [
-  ["BaseForge SaaS", "{DISPLAY_NAME}"],
-  ["baseforge_postgres", "{NAME}_postgres"],
-  ["baseforge_user", "{NAME}_user"],
-  ["baseforge_password", "{NAME}_password"],
-  ["baseforge_db", "{NAME}_db"],
-  ["BaseForge", "{PASCAL_NAME}"],
-  ["baseforge", "{SLUG}"],
-  ["@baseforge/", "@{SLUG}/"],
+  ["EduOne", "{DISPLAY_NAME}"],
+  ["eduone_postgres", "{NAME}_postgres"],
+  ["eduone_user", "{NAME}_user"],
+  ["eduone_password", "{NAME}_password"],
+  ["eduone_db", "{NAME}_db"],
+  ["Eduone", "{PASCAL_NAME}"],
+  ["eduone", "{SLUG}"],
+  ["@eduone/", "@{SLUG}/"],
 ] as const;
 
 function toPascalCase(s: string): string {
@@ -177,9 +177,9 @@ function generateEnv(args: Args): void {
   if (!existsSync(examplePath)) return;
   let content = readFileSync(examplePath, "utf-8");
   content = content
-    .replace(/baseforge_user/g, `${args.name}_user`)
-    .replace(/baseforge_password/g, `${args.name}_password`)
-    .replace(/baseforge_db/g, `${args.name}_db`);
+    .replace(/eduone_user/g, `${args.name}_user`)
+    .replace(/eduone_password/g, `${args.name}_password`)
+    .replace(/eduone_db/g, `${args.name}_db`);
   writeFileSync(envPath, content, "utf-8");
   writeFileSync(examplePath, content, "utf-8");
   console.log("   ✅ .env y .env.example generados");
@@ -193,7 +193,7 @@ function createDomainMigration(args: Args): void {
 
 /**
  * Schema del dominio de ${args.displayName}
- * Generado por BaseForge Fork Generator el ${new Date().toISOString().split("T")[0]}
+ * Generado por Eduone Fork Generator el ${new Date().toISOString().split("T")[0]}
  */
 export const ${args.slug}Schema = pgSchema("${args.slug}");
 
@@ -217,7 +217,7 @@ export const ${args.slug}Schema = pgSchema("${args.slug}");
 function createForkDocs(args: Args): void {
   const readme = `# ${args.displayName}
 
-> Fork de BaseForge SaaS · ${new Date().toISOString().split("T")[0]}
+> Fork de EduOne · ${new Date().toISOString().split("T")[0]}
 ${args.author ? `> Autor: ${args.author}` : ""}
 
 ${args.description}
@@ -243,7 +243,7 @@ ${args.description}
 ## Mantenerse actualizado
 
 Ver [docs/development/fork-update-guide.md](docs/development/fork-update-guide.md)
-para instrucciones sobre cómo recibir actualizaciones de la plantilla BaseForge.
+para instrucciones sobre cómo recibir actualizaciones de la plantilla Eduone.
 `;
 
   writeFileSync(resolve(ROOT, "README.md"), readme, "utf-8");
@@ -271,7 +271,7 @@ async function createInitialCommit(args: Args): Promise<void> {
   console.log("\n🔨 Creando commit inicial...");
   try {
     await $`cd ${ROOT} && git add -A`.quiet();
-    const result = await $`cd ${ROOT} && git commit -m "chore: init ${args.name} — fork de BaseForge SaaS"`.quiet();
+    const result = await $`cd ${ROOT} && git commit -m "chore: init ${args.name} — fork de EduOne"`.quiet();
     if (result.exitCode === 0) console.log("   ✅ Commit creado");
     else console.warn("   ⚠ Git commit falló");
   } catch {
@@ -306,7 +306,7 @@ function printSummary(args: Args): void {
 // ─────────────────────────────────────────────────────────────────────────────
 async function main(): Promise<void> {
   console.log(`\n${"═".repeat(60)}`);
-  console.log("  🏗️  BaseForge SaaS — Fork Generator");
+  console.log("  🏗️  EduOne — Fork Generator");
   console.log(`  Fase 32`);
   console.log(`${"═".repeat(60)}\n`);
 

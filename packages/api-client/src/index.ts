@@ -1,5 +1,5 @@
-import { ApiResponse, PaginatedData, PaginationParams, UserDto, RoleDto, NotificationDto } from "@baseforge/shared";
-import { LoginInput, ForgotPasswordInput, ResetPasswordInput } from "@baseforge/validation";
+import { ApiResponse, PaginatedData, PaginationParams, UserDto, RoleDto, NotificationDto } from "@eduone/shared";
+import { LoginInput, ForgotPasswordInput, ResetPasswordInput } from "@eduone/validation";
 
 export interface ApiClientConfig {
   baseURL: string;

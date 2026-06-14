@@ -1,4 +1,4 @@
-# Contribución — BaseForge SaaS
+# Contribución — EduOne
 
 > **BF-3123** — Versión 1.0 — 2026-06-14
 

@@ -1,4 +1,4 @@
-# Paginación — BaseForge SaaS
+# Paginación — EduOne
 
 > **BF-3113** — Versión 1.0 — 2026-06-14
 

@@ -51,7 +51,7 @@ export default function ForgotPassword() {
           <View style={styles.brandIcon}>
             <Text style={styles.brandIconText}>BF</Text>
           </View>
-          <Text style={styles.brandText}>BaseForge SaaS</Text>
+          <Text style={styles.brandText}>EduOne</Text>
         </View>
 
         <Text style={styles.title}>Recuperar Contraseña</Text>

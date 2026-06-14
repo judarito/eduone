@@ -1,5 +1,5 @@
 # =============================================================================
-# BaseForge SaaS — API Dockerfile
+# EduOne — API Dockerfile
 # =============================================================================
 # Build stage
 FROM oven/bun:1.3 AS builder
@@ -11,7 +11,7 @@ COPY packages/ ./packages/
 RUN bun install --frozen-lockfile
 
 COPY . .
-RUN bun run build --filter=@baseforge/api
+RUN bun run build --filter=@eduone/api
 
 # Runtime stage
 FROM oven/bun:1.3-slim AS runner

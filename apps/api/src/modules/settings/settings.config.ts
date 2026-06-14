@@ -14,7 +14,7 @@ export const SETTINGS_CATALOG: SettingDefinition[] = [
     groupName: "general",
     valueType: "STRING",
     isPublic: true,
-    defaultValue: "BaseForge Demo",
+    defaultValue: "Eduone Demo",
     description: "Nombre visible de la aplicación."
   },
   {
@@ -22,7 +22,7 @@ export const SETTINGS_CATALOG: SettingDefinition[] = [
     groupName: "general",
     valueType: "STRING",
     isPublic: true,
-    defaultValue: "BaseForge Demo S.A.S.",
+    defaultValue: "Eduone Demo S.A.S.",
     description: "Nombre de la organización."
   },
   // branding

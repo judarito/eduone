@@ -1,8 +1,8 @@
-import { ApiClient } from "@baseforge/api-client";
+import { ApiClient } from "@eduone/api-client";
 import * as SecureStore from "expo-secure-store";
 
-const TOKEN_KEY = "baseforge_auth_token";
-const REFRESH_TOKEN_KEY = "baseforge_refresh_token";
+const TOKEN_KEY = "eduone_auth_token";
+const REFRESH_TOKEN_KEY = "eduone_refresh_token";
 
 const getStorageItem = async (key: string): Promise<string | null> => {
   try {

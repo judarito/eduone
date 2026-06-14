@@ -1,4 +1,4 @@
-# Seguridad — BaseForge SaaS
+# Seguridad — EduOne
 
 > **BF-3107** — Versión 1.0 — 2026-06-14
 
@@ -102,11 +102,11 @@ Configurado por ambiente mediante variable `CORS_ORIGIN`:
 | Ambiente | Valor |
 |---|---|
 | Local | `http://localhost:5173` |
-| Production | `https://app.baseforge.app` |
+| Production | `https://app.eduone.app` |
 
 Los orígenes se configuran en `.env`:
 ```
-CORS_ORIGIN=http://localhost:5173,https://app.baseforge.app
+CORS_ORIGIN=http://localhost:5173,https://app.eduone.app
 ```
 
 ---

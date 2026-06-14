@@ -119,7 +119,7 @@ v1.get("/", (c) => {
   return c.json({
     success: true,
     data: {
-      message: "BaseForge SaaS API v1 activa.",
+      message: "EduOne API v1 activa.",
     },
     meta: null,
     traceId: c.get("traceId"),

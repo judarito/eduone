@@ -1,5 +1,5 @@
 -- =============================================================================
--- BaseForge SaaS
+-- EduOne
 -- Migración: Índices de Rendimiento
 -- Versión: 002
 -- Fecha: 2026-06-14

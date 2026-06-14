@@ -1,4 +1,4 @@
-# Changelog — @baseforge/api-client
+# Changelog — @eduone/api-client
 
 > **BF-3304**
 

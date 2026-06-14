@@ -1,5 +1,5 @@
 /**
- * Retry Utility — BaseForge SaaS
+ * Retry Utility — EduOne
  *
  * Proporciona funciones para reintentar operaciones con backoff exponencial.
  * Usado para resiliencia en conexiones a base de datos, API externas, etc.

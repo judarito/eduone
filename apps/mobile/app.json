@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "BaseForge Mobile",
-    "slug": "baseforge-mobile",
-    "scheme": "baseforge",
+    "name": "EduOne",
+    "slug": "eduone-mobile",
+    "scheme": "eduone",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",

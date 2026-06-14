@@ -1,4 +1,4 @@
-# Configuración por Tenant — BaseForge SaaS
+# Configuración por Tenant — EduOne
 
 > **BF-3112** — Versión 1.0 — 2026-06-14
 

@@ -1,13 +1,13 @@
-# Procedimiento Operativo de Incidentes — BaseForge SaaS
+# Procedimiento Operativo de Incidentes — EduOne
 
-Este documento establece el protocolo estándar de observabilidad, análisis y respuesta ante incidentes operativos o caídas del servicio en la plataforma BaseForge SaaS.
+Este documento establece el protocolo estándar de observabilidad, análisis y respuesta ante incidentes operativos o caídas del servicio en la plataforma EduOne.
 
 ---
 
 ## 1. Identificación y Trazabilidad de Errores
 
 ### Correlación mediante `traceId`
-Toda petición que entra al ecosistema de BaseForge recibe o propaga un identificador único de trazabilidad (`traceId`) a través de la cabecera HTTP `x-trace-id` (o `x-request-id`).
+Toda petición que entra al ecosistema de Eduone recibe o propaga un identificador único de trazabilidad (`traceId`) a través de la cabecera HTTP `x-trace-id` (o `x-request-id`).
 
 1. **En la API (Backend):** 
    - El `traceId` se registra de forma estructurada en Pino en cada petición y respuesta.

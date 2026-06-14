@@ -1,4 +1,4 @@
-# Guía de Actualización desde Plantilla — BaseForge SaaS
+# Guía de Actualización desde Plantilla — EduOne
 
 > **BF-3214 / BF-3305** — Versión 2.0 — 2026-06-14
 
@@ -6,11 +6,11 @@
 
 ## Modelo híbrido: plantilla + paquetes
 
-BaseForge usa un modelo híbrido para facilitar actualizaciones:
+Eduone usa un modelo híbrido para facilitar actualizaciones:
 
 | Componente | Estrategia | Actualización |
 |---|---|---|
-| `packages/*` | Paquetes npm versionados | `bun update @baseforge/shared` |
+| `packages/*` | Paquetes npm versionados | `bun update @eduone/shared` |
 | `apps/*`, `database/*`, `infra/*` | Plantilla Git | `git merge upstream/develop` |
 
 Ver [Plantilla vs Paquetes](../architecture/template-vs-packages.md) para más detalle.
@@ -19,8 +19,8 @@ Ver [Plantilla vs Paquetes](../architecture/template-vs-packages.md) para más d
 
 ## Escenario
 
-Tienes un fork de BaseForge (ej: `ofirone`) y quieres recibir actualizaciones
-del repositorio original de BaseForge sin perder tus cambios.
+Tienes un fork de Eduone (ej: `ofirone`) y quieres recibir actualizaciones
+del repositorio original de Eduone sin perder tus cambios.
 
 ---
 
@@ -30,9 +30,9 @@ del repositorio original de BaseForge sin perder tus cambios.
 
 ```bash
 # Actualizar paquetes versionados a la última versión
-bun update @baseforge/shared
-bun update @baseforge/validation
-bun update @baseforge/api-client
+bun update @eduone/shared
+bun update @eduone/validation
+bun update @eduone/api-client
 ```
 
 Verificar que no haya breaking changes (revisar CHANGELOG.md de cada paquete).
@@ -42,8 +42,8 @@ Verificar que no haya breaking changes (revisar CHANGELOG.md de cada paquete).
 Usar `git merge` desde el repositorio original como remote adicional:
 
 ```bash
-# 1. Agregar BaseForge como remote (solo la primera vez)
-git remote add upstream https://github.com/tu-org/baseforge.git
+# 1. Agregar Eduone como remote (solo la primera vez)
+git remote add upstream https://github.com/tu-org/eduone.git
 
 # 2. Traer cambios
 git fetch upstream --tags
@@ -109,7 +109,7 @@ Un cambio es **breaking** si:
 ```bash
 # Cada cierto tiempo (semanal/mensual):
 # 1. Actualizar paquetes
-bun update @baseforge/shared @baseforge/api-client @baseforge/validation
+bun update @eduone/shared @eduone/api-client @eduone/validation
 
 # 2. Traer cambios de plantilla
 git fetch upstream --tags

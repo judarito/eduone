@@ -1,4 +1,4 @@
-# Guía de Instalación — BaseForge SaaS
+# Guía de Instalación — EduOne
 
 > **BF-3102** — Versión 1.0 — 2026-06-14
 
@@ -27,7 +27,7 @@ Opcionales:
 
 ```bash
 git clone <url-del-repositorio>
-cd baseforge
+cd eduone
 ```
 
 ## 2. Configurar variables de entorno
@@ -65,7 +65,7 @@ bun run db:seed
 ```
 
 Esto crea:
-- Superadmin por defecto: `superadmin@baseforge.local` / `SuperAdmin123!`
+- Superadmin por defecto: `superadmin@eduone.local` / `SuperAdmin123!`
 - Tenants de demostración
 - Planes, roles y permisos base
 

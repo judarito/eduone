@@ -301,7 +301,7 @@ export default function TenantSection() {
       <div className="superadmin-body">
         {sidebarOpen && (<div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />)}
         <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-          <div className="sidebar-brand"><div className="brand-icon">BF</div><span style={{ fontWeight: 800 }}>BaseForge</span></div>
+          <div className="sidebar-brand"><div className="brand-icon">BF</div><span style={{ fontWeight: 800 }}>Eduone</span></div>
           <nav className="sidebar-nav">{menuItems.map((item) => { const active = location.pathname.startsWith(item.path); return (<Link key={item.path} to={item.path} className={`sidebar-link ${active ? "active" : ""}`}>{item.icon}<span>{item.label}</span></Link>); })}</nav>
           <div className="sidebar-footer"><div className="user-info"><span className="user-email">{user?.email}</span><span className="user-badge">{user?.roles?.join(", ") || "Usuario"}</span></div><div style={{ display: "flex", gap: "0.5rem", width: "100%", marginTop: "1rem" }}><button onClick={() => setTheme((p) => (p === "dark" ? "light" : "dark"))} className="theme-toggle" style={{ width: "100%" }}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button><button onClick={() => { logout(); navigate("/"); }} className="btn btn-secondary btn-icon-only" title="Cerrar Sesión"><LogOut size={16} /></button></div></div>
         </aside>

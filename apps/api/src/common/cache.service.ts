@@ -1,5 +1,5 @@
 /**
- * LRU Cache Service — BaseForge SaaS
+ * LRU Cache Service — EduOne
  *
  * Caché en memoria con expiración por TTL y eliminación LRU.
  * Diseñado para datos que cambian con baja frecuencia pero se leen

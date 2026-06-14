@@ -7,4 +7,4 @@ export {
   type UpdateUserInput,
   type UpdateStatusInput,
   type AssignRolesInput,
-} from "@baseforge/validation";
+} from "@eduone/validation";

@@ -1,4 +1,4 @@
-# SDK — BaseForge SaaS
+# SDK — EduOne
 
 > **BF-3115** — Versión 1.0 — 2026-06-14
 
@@ -10,22 +10,22 @@ El monorepo incluye los siguientes paquetes en `packages/`:
 
 | Paquete | Descripción |
 |---|---|
-| `@baseforge/shared` | Tipos, interfaces y utilidades compartidas |
-| `@baseforge/validation` | Schemas Zod para validación |
-| `@baseforge/api-client` | Cliente HTTP tipado para la API |
-| `@baseforge/auth` | Lógica de autenticación compartida |
-| `@baseforge/ui-web` | Componentes UI reutilizables (web) |
-| `@baseforge/ui-mobile` | Componentes UI reutilizables (mobile) |
-| `@baseforge/config` | Configuración compartida |
-| `@baseforge/tsconfig` | Base de TypeScript config |
-| `@baseforge/eslint-config` | Configuración de ESLint |
+| `@eduone/shared` | Tipos, interfaces y utilidades compartidas |
+| `@eduone/validation` | Schemas Zod para validación |
+| `@eduone/api-client` | Cliente HTTP tipado para la API |
+| `@eduone/auth` | Lógica de autenticación compartida |
+| `@eduone/ui-web` | Componentes UI reutilizables (web) |
+| `@eduone/ui-mobile` | Componentes UI reutilizables (mobile) |
+| `@eduone/config` | Configuración compartida |
+| `@eduone/tsconfig` | Base de TypeScript config |
+| `@eduone/eslint-config` | Configuración de ESLint |
 
 ---
 
 ## API Client
 
 ```typescript
-import { ApiClient } from "@baseforge/api-client";
+import { ApiClient } from "@eduone/api-client";
 
 const api = new ApiClient({
   baseUrl: "http://localhost:3000/api/v1",
@@ -48,7 +48,7 @@ const newUser = await api.post<User>("/users", {
 ## Validation (Zod)
 
 ```typescript
-import { z } from "@baseforge/validation";
+import { z } from "@eduone/validation";
 
 const CreateUserSchema = z.object({
   email: z.string().email(),
@@ -67,7 +67,7 @@ Los schemas se comparten entre API y frontend para validación consistente.
 ## Shared types
 
 ```typescript
-import type { PaginatedResponse, ApiError, User, Role, Tenant, MenuItem } from "@baseforge/shared";
+import type { PaginatedResponse, ApiError, User, Role, Tenant, MenuItem } from "@eduone/shared";
 ```
 
 ---
@@ -82,6 +82,6 @@ const data = await api.get("/users");
 
 **Mobile:**
 ```typescript
-import { api } from "@baseforge/api-client";
+import { api } from "@eduone/api-client";
 const data = await api.get("/users");
 ```

@@ -19,8 +19,8 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-const TOKEN_KEY = "baseforge_auth_token";
-const USER_KEY = "baseforge_auth_user";
+const TOKEN_KEY = "eduone_auth_token";
+const USER_KEY = "eduone_auth_user";
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [token, setToken] = useState<string | null>(null);

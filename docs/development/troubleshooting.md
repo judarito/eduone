@@ -1,4 +1,4 @@
-# Solución de Problemas — BaseForge SaaS
+# Solución de Problemas — EduOne
 
 > **BF-3122** — Versión 1.0 — 2026-06-14
 
@@ -16,14 +16,14 @@ cat .env | grep DATABASE_URL
 docker ps | grep postgres
 
 # 3. Verificar logs
-bun run dev --filter=@baseforge/api
+bun run dev --filter=@eduone/api
 ```
 
 ### Error de conexión a BD
 
 ```bash
 # 1. Probar conexión directa
-psql -U baseforge -d baseforge -h localhost
+psql -U eduone -d eduone -h localhost
 
 # 2. Verificar que Docker esté corriendo
 docker compose ps
@@ -63,7 +63,7 @@ curl http://localhost:3000/health
 ```bash
 # Limpiar caché de Vite
 rm -rf apps/web/node_modules/.vite
-bun run dev --filter=@baseforge/web
+bun run dev --filter=@eduone/web
 ```
 
 ---

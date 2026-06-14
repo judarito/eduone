@@ -31,7 +31,7 @@ export default function Home() {
           document.documentElement.style.setProperty("--color-primary-raw", primaryColor);
         }
         if (appName) {
-          document.title = `${appName} — BaseForge SaaS`;
+          document.title = `${appName} — EduOne`;
         }
       } catch {
         // silencioso
@@ -72,7 +72,7 @@ export default function Home() {
       <nav className="navbar">
         <div className="brand">
           <div className="brand-icon">BF</div>
-          <span>BaseForge SaaS</span>
+          <span>EduOne</span>
         </div>
         <div className="nav-links">
           {token && user ? (
@@ -120,7 +120,7 @@ export default function Home() {
         </div>
         <h1 className="hero-title">La Fundación para tu próximo SaaS Multitenant</h1>
         <p className="hero-description">
-          BaseForge provee la arquitectura y estructura técnica lista para usar:
+          Eduone provee la arquitectura y estructura técnica lista para usar:
           Base de Datos PostgreSQL, API modular con Bun/Hono, Frontend React, y App Móvil con Expo.
         </p>
         <div style={{ display: "flex", gap: "1rem" }}>
@@ -193,7 +193,7 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <p>&copy; {new Date().getFullYear()} BaseForge SaaS. Todos los derechos reservados.</p>
+        <p>&copy; {new Date().getFullYear()} EduOne. Todos los derechos reservados.</p>
       </footer>
     </div>
   );

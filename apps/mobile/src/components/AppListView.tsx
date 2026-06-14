@@ -144,12 +144,12 @@ export default function AppListView<T extends { id: string }>({
   const simulateDataFallback = (targetPage: number, query: string, isRefresh: boolean) => {
     if (endpoint === "/users" || endpoint === "users") {
       const mockUsers = [
-        { id: "1", email: "admin@baseforge.com", firstName: "Super", lastName: "Admin", roles: ["SUPER_ADMIN"] },
-        { id: "2", email: "tenant@baseforge.com", firstName: "Tenant", lastName: "Admin", roles: ["TENANT_ADMIN"] },
-        { id: "3", email: "user1@baseforge.com", firstName: "Juan", lastName: "Pérez", roles: ["TENANT_USER"] },
-        { id: "4", email: "user2@baseforge.com", firstName: "Maria", lastName: "Gomez", roles: ["TENANT_USER"] },
-        { id: "5", email: "user3@baseforge.com", firstName: "Carlos", lastName: "Lopez", roles: ["TENANT_USER"] },
-        { id: "6", email: "user4@baseforge.com", firstName: "Ana", lastName: "Rodriguez", roles: ["TENANT_USER"] },
+        { id: "1", email: "admin@eduone.com", firstName: "Super", lastName: "Admin", roles: ["SUPER_ADMIN"] },
+        { id: "2", email: "tenant@eduone.com", firstName: "Tenant", lastName: "Admin", roles: ["TENANT_ADMIN"] },
+        { id: "3", email: "user1@eduone.com", firstName: "Juan", lastName: "Pérez", roles: ["TENANT_USER"] },
+        { id: "4", email: "user2@eduone.com", firstName: "Maria", lastName: "Gomez", roles: ["TENANT_USER"] },
+        { id: "5", email: "user3@eduone.com", firstName: "Carlos", lastName: "Lopez", roles: ["TENANT_USER"] },
+        { id: "6", email: "user4@eduone.com", firstName: "Ana", lastName: "Rodriguez", roles: ["TENANT_USER"] },
       ];
 
       let filtered = mockUsers.filter(
@@ -175,8 +175,8 @@ export default function AppListView<T extends { id: string }>({
         {
           id: "1",
           type: "USER_WELCOME",
-          title: "¡Bienvenido a BaseForge!",
-          body: "Hola Juan, bienvenido a BaseForge Demo. Nos alegra tenerte en nuestro espacio de trabajo.",
+          title: "¡Bienvenido a Eduone!",
+          body: "Hola Juan, bienvenido a Eduone Demo. Nos alegra tenerte en nuestro espacio de trabajo.",
           priority: "NORMAL",
           readAt: null,
           createdAt: new Date().toISOString(),
@@ -194,7 +194,7 @@ export default function AppListView<T extends { id: string }>({
           id: "3",
           type: "TENANT_SUSPENDED",
           title: "Espacio de trabajo suspendido",
-          body: "El espacio de trabajo BaseForge Demo ha sido suspendido temporalmente.",
+          body: "El espacio de trabajo Eduone Demo ha sido suspendido temporalmente.",
           priority: "HIGH",
           readAt: null,
           createdAt: new Date(Date.now() - 86400000).toISOString(),

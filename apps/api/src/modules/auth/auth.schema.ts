@@ -7,4 +7,4 @@ export {
   type RefreshInput,
   type ForgotPasswordInput,
   type ResetPasswordInput,
-} from "@baseforge/validation";
+} from "@eduone/validation";

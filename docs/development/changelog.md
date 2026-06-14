@@ -1,4 +1,4 @@
-# Changelog — BaseForge SaaS
+# Changelog — EduOne
 
 > **BF-3124** — Versión 1.0 — 2026-06-14
 

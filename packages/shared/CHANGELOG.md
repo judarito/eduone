@@ -1,4 +1,4 @@
-# Changelog — @baseforge/shared
+# Changelog — @eduone/shared
 
 > **BF-3304**
 

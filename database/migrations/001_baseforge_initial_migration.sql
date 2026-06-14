@@ -1,5 +1,5 @@
 -- =============================================================================
--- BaseForge SaaS
+-- EduOne
 -- Migración inicial PostgreSQL
 -- Versión: 001
 -- Fecha: 2026-06-13
@@ -1508,7 +1508,7 @@ WITH CHECK (
 -- =============================================================================
 
 COMMENT ON SCHEMA app IS
-'Esquema principal de BaseForge SaaS. La aplicación debe establecer contexto RLS por transacción.';
+'Esquema principal de EduOne. La aplicación debe establecer contexto RLS por transacción.';
 
 COMMENT ON FUNCTION app.set_request_context(uuid, uuid, boolean) IS
 'Establece tenant, usuario y bandera de superadmin usando variables locales de la transacción.';
@@ -1566,5 +1566,5 @@ COMMIT;
 -- Ejemplo de ejecución:
 --
 --   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 \
---     -f 001_baseforge_initial_migration.sql
+--     -f 001_eduone_initial_migration.sql
 -- =============================================================================

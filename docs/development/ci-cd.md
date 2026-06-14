@@ -1,4 +1,4 @@
-# CI/CD — BaseForge SaaS
+# CI/CD — EduOne
 
 > **BF-3120** — Versión 1.0 — 2026-06-14
 
@@ -82,7 +82,7 @@ Despliegue con aprobación manual:
 ```bash
 # Rollback de API
 git revert HEAD~1
-bun run build --filter=@baseforge/api
+bun run build --filter=@eduone/api
 # Redeploy versión anterior
 
 # Rollback de migración

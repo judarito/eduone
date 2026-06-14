@@ -1,12 +1,12 @@
 -- =============================================================================
--- BaseForge SaaS — Fase 30: EXPLAIN ANALYZE
+-- EduOne — Fase 30: EXPLAIN ANALYZE
 --
 -- Uso:
 --   1. Conectarse a la base de datos:
---      psql -U baseforge -d baseforge -f database/scripts/explain-analyze.sql
+--      psql -U eduone -d eduone -f database/scripts/explain-analyze.sql
 --
 --   2. O desde Docker:
---      docker exec -i baseforge-postgres psql -U baseforge -d baseforge < database/scripts/explain-analyze.sql
+--      docker exec -i eduone-postgres psql -U eduone -d eduone < database/scripts/explain-analyze.sql
 --
 -- Estos queries ejecutan EXPLAIN ANALYZE sobre las consultas más críticas
 -- para identificar oportunidades de optimización (sequential scans, missing
@@ -14,7 +14,7 @@
 -- =============================================================================
 
 \echo '══════════════════════════════════════════════════════════════════════'
-\echo '  BaseForge SaaS — Diagnóstico de Rendimiento (EXPLAIN ANALYZE)'
+\echo '  EduOne — Diagnóstico de Rendimiento (EXPLAIN ANALYZE)'
 \echo '══════════════════════════════════════════════════════════════════════'
 \echo ''
 
@@ -26,7 +26,7 @@ EXPLAIN (ANALYZE, BUFFERS, TIMING)
 SELECT id, email, password_hash, status, failed_login_attempts, locked_until,
        token_version, last_login_at, must_change_password
 FROM app.platform_users
-WHERE email = 'superadmin@baseforge.local'
+WHERE email = 'superadmin@eduone.local'
   AND deleted_at IS NULL;
 
 -- -----------------------------------------------------------------------

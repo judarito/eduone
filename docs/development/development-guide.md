@@ -1,4 +1,4 @@
-# Guía de Desarrollo — BaseForge SaaS
+# Guía de Desarrollo — EduOne
 
 > **BF-3103** — Versión 1.0 — 2026-06-14
 
@@ -38,7 +38,7 @@ chore: actualizar dependencias
 ## Estructura del monorepo
 
 ```
-baseforge/
+eduone/
 ├── apps/
 │   ├── api/       # API Bun + Hono
 │   ├── web/       # Frontend React + Vite
@@ -65,16 +65,16 @@ baseforge/
 ```bash
 # Desarrollo
 bun run dev          # Inicia todo el monorepo
-bun run dev --filter=@baseforge/api   # Solo API
-bun run dev --filter=@baseforge/web   # Solo web
+bun run dev --filter=@eduone/api   # Solo API
+bun run dev --filter=@eduone/web   # Solo web
 
 # Construcción
 bun run build        # Compila todo
-bun run build --filter=@baseforge/web
+bun run build --filter=@eduone/web
 
 # Pruebas
 bun run test         # Todos los tests
-bun run test --filter=@baseforge/api  # Tests de API
+bun run test --filter=@eduone/api  # Tests de API
 
 # Calidad
 bun run lint         # ESLint

@@ -1,5 +1,5 @@
 {
-  "name": "@baseforge/validation",
+  "name": "@eduone/validation",
   "version": "0.1.0",
   "private": false,
   "main": "src/index.ts",

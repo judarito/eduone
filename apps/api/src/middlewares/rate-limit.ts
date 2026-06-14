@@ -1,5 +1,5 @@
 /**
- * Rate Limiting Middleware — BaseForge SaaS
+ * Rate Limiting Middleware — EduOne
  *
  * Protege los endpoints de autenticación contra ataques de fuerza bruta.
  * Almacena contadores en memoria (Map). Para multi-instancia, reemplazar

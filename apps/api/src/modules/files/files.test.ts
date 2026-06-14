@@ -7,11 +7,11 @@ import { NotFoundError } from "../../common/errors";
 
 describe("FilesService", () => {
   const service = new FilesService();
-  const testEmail = "temp_files_test@baseforge.local";
+  const testEmail = "temp_files_test@eduone.local";
   let testUserId: string;
   let testTenantId: string;
 
-  const secondaryEmail = "temp_secondary_test@baseforge.local";
+  const secondaryEmail = "temp_secondary_test@eduone.local";
   let secondaryUserId: string;
   let secondaryTenantId: string;
 

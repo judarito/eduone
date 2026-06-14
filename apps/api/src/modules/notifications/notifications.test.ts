@@ -6,7 +6,7 @@ import { NotificationsService } from "./notifications.service";
 
 describe("NotificationsService", () => {
   const service = new NotificationsService();
-  const testEmail = "temp_notif_test@baseforge.local";
+  const testEmail = "temp_notif_test@eduone.local";
   let testUserId: string;
   let testTenantId: string;
 
@@ -133,14 +133,14 @@ describe("NotificationsService", () => {
       "USER_WELCOME",
       {
         firstName: "Juan",
-        tenantName: "BaseForge Demo",
+        tenantName: "Eduone Demo",
       }
     );
 
     expect(result.success).toBe(true);
     expect(result.inAppNotification).not.toBeNull();
-    expect(result.inAppNotification?.title).toContain("¡Bienvenido a BaseForge!");
-    expect(result.inAppNotification?.body).toContain("Hola Juan, bienvenido a BaseForge Demo");
+    expect(result.inAppNotification?.title).toContain("¡Bienvenido a Eduone!");
+    expect(result.inAppNotification?.body).toContain("Hola Juan, bienvenido a Eduone Demo");
   });
 });
 

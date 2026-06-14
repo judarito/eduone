@@ -8,7 +8,7 @@ export default function Profile() {
   const handleLogout = () => {
     Alert.alert(
       "Cerrar Sesión",
-      "¿Estás seguro de que deseas cerrar tu sesión en BaseForge?",
+      "¿Estás seguro de que deseas cerrar tu sesión en Eduone?",
       [
         { text: "Cancelar", style: "cancel" },
         { text: "Cerrar Sesión", style: "destructive", onPress: () => logout() },
@@ -25,9 +25,9 @@ export default function Profile() {
           </Text>
         </View>
         <Text style={styles.name}>
-          {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Usuario BaseForge"}
+          {user?.firstName ? `${user.firstName} ${user.lastName || ""}` : "Usuario Eduone"}
         </Text>
-        <Text style={styles.email}>{user?.email || "sin_correo@baseforge.local"}</Text>
+        <Text style={styles.email}>{user?.email || "sin_correo@eduone.local"}</Text>
       </View>
 
       <View style={styles.card}>

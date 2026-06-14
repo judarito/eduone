@@ -1,9 +1,9 @@
 export const openapiSpec = {
   openapi: "3.0.0",
   info: {
-    title: "BaseForge SaaS API",
+    title: "EduOne API",
     version: "1.0.0",
-    description: "Documentación oficial interactiva de la API de BaseForge SaaS",
+    description: "Documentación oficial interactiva de la API de EduOne",
   },
   servers: [
     {

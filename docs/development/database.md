@@ -1,4 +1,4 @@
-# Base de Datos — BaseForge SaaS
+# Base de Datos — EduOne
 
 > **BF-3116** — Versión 1.0 — 2026-06-14
 

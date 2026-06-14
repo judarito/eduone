@@ -35,7 +35,7 @@ export async function resolveTenantForPublicRequest(
     const hostname = host.split(":")[0];
     const parts = hostname.split(".");
     
-    // Si tenemos algo como demo.localhost o demo.baseforge.local
+    // Si tenemos algo como demo.localhost o demo.eduone.local
     if (parts.length > 1) {
       const subdomain = parts[0].toUpperCase();
       

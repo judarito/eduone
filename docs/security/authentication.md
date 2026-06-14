@@ -1,4 +1,4 @@
-# Autenticación — BaseForge SaaS
+# Autenticación — EduOne
 
 > **BF-3108** — Versión 1.0 — 2026-06-14
 

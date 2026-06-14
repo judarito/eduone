@@ -18,8 +18,8 @@ const sql = postgres(dbUrl, {
 
 async function main() {
   try {
-    const migrationPath = path.resolve(__dirname, "../migrations/001_baseforge_initial_migration.sql");
-    const seedPath = path.resolve(__dirname, "../seeds/002_baseforge_seed_data.sql");
+    const migrationPath = path.resolve(__dirname, "../migrations/001_eduone_initial_migration.sql");
+    const seedPath = path.resolve(__dirname, "../seeds/002_eduone_seed_data.sql");
 
     console.log(`📖 Leyendo archivo de migración: ${path.basename(migrationPath)}`);
     const migrationSql = fs.readFileSync(migrationPath, "utf8");

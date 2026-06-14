@@ -8,7 +8,7 @@ export interface NotificationTemplate {
 export const NOTIFICATION_TEMPLATES: Record<string, NotificationTemplate> = {
   USER_WELCOME: {
     code: "USER_WELCOME",
-    title: "¡Bienvenido a BaseForge!",
+    title: "¡Bienvenido a Eduone!",
     body: "Hola {{firstName}}, bienvenido a {{tenantName}}. Nos alegra tenerte en nuestro espacio de trabajo.",
     channels: ["IN_APP", "EMAIL"],
   },

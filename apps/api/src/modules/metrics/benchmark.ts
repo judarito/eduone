@@ -1,5 +1,5 @@
 /**
- * Benchmark Script — BaseForge SaaS Fase 30
+ * Benchmark Script — EduOne Fase 30
  *
  * Mide los tiempos de respuesta de los endpoints críticos contra los
  * objetivos definidos en el plan maestro.
@@ -89,7 +89,7 @@ async function benchmark(
 function printResults(results: BenchmarkResult[]) {
   const LINE = "─".repeat(80);
   console.log(`\n${"=".repeat(80)}`);
-  console.log("  BaseForge SaaS — Benchmark de Rendimiento");
+  console.log("  EduOne — Benchmark de Rendimiento");
   console.log(`${"=".repeat(80)}`);
   console.log(
     `${"Endpoint".padEnd(35)} ${"Avg".padStart(6)} ${"Min".padStart(6)} ${"Max".padStart(6)} ${"P95".padStart(6)} ${"Target".padStart(8)} ${"Estado".padStart(8)}`
@@ -144,7 +144,7 @@ async function main() {
       `${API}/auth/login`,
       800,
       5,
-      { email: "superadmin@baseforge.local", password: "SuperAdmin123!" }
+      { email: "superadmin@eduone.local", password: "SuperAdmin123!" }
     )
   );
 

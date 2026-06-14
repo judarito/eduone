@@ -57,7 +57,7 @@ function AuditLogsView() {
 
   return (
     <div className="view-container">
-      <AppListView title="Bitácora de Auditoría" fetcher={fetcher} columns={columns} filters={filters} defaultPageSize={10} allowedPageSizes={[10, 20, 50, 100]} searchPlaceholder="Filtrar por acción..." enableExport exportFileName="auditoria_baseforge" />
+      <AppListView title="Bitácora de Auditoría" fetcher={fetcher} columns={columns} filters={filters} defaultPageSize={10} allowedPageSizes={[10, 20, 50, 100]} searchPlaceholder="Filtrar por acción..." enableExport exportFileName="auditoria_eduone" />
     </div>
   );
 }
@@ -407,7 +407,7 @@ export default function SuperadminSection() {
       <div className="superadmin-body">
         {sidebarOpen && (<div className="sidebar-overlay" onClick={() => setSidebarOpen(false)} />)}
         <aside className={`sidebar ${sidebarOpen ? "open" : ""}`}>
-          <div className="sidebar-brand"><div className="brand-icon">BF</div><span style={{ fontWeight: 800 }}>BaseForge</span></div>
+          <div className="sidebar-brand"><div className="brand-icon">BF</div><span style={{ fontWeight: 800 }}>Eduone</span></div>
           <nav className="sidebar-nav">{menuItems.map((item) => { const active = location.pathname.startsWith(item.path); return (<Link key={item.path} to={item.path} className={`sidebar-link ${active ? "active" : ""}`}>{item.icon}<span>{item.label}</span></Link>); })}</nav>
           <div className="sidebar-footer"><div className="user-info"><span className="user-email">{user?.email}</span><span className="user-badge">Super Admin</span></div><div style={{ display: "flex", gap: "0.5rem", width: "100%", marginTop: "1rem" }}><button onClick={toggleTheme} className="theme-toggle" style={{ width: "100%" }}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}</button><button onClick={logout} className="btn btn-secondary btn-icon-only" title="Cerrar Sesión"><LogOut size={16} /></button></div></div>
         </aside>

@@ -1,5 +1,5 @@
 {
-  "name": "@baseforge/mobile",
+  "name": "@eduone/mobile",
   "version": "0.0.1",
   "private": true,
   "main": "expo-router/entry",
@@ -14,7 +14,7 @@
     "expo": "~51.0.0",
     "expo-router": "~3.5.0",
     "expo-secure-store": "~13.0.2",
-    "@baseforge/api-client": "workspace:*",
+    "@eduone/api-client": "workspace:*",
     "react": "18.2.0",
     "react-native": "0.74.1"
   },

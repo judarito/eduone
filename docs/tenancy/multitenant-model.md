@@ -1,4 +1,4 @@
-# Modelo Multitenant — BaseForge SaaS
+# Modelo Multitenant — EduOne
 
 > **BF-3106** — Versión 1.0 — 2026-06-14
 
@@ -6,7 +6,7 @@
 
 ## Estrategia
 
-BaseForge usa **una base de datos compartida** con **aislamiento por columna `tenant_id`**.
+Eduone usa **una base de datos compartida** con **aislamiento por columna `tenant_id`**.
 
 ```
 PostgreSQL
@@ -27,7 +27,7 @@ Cada request HTTP resuelve el tenant activo mediante:
 
 1. **Header `x-tenant-id`**: ID directo del tenant (usado por superadmin/soporte)
 2. **Header `x-tenant-code`**: Código del tenant (usado desde web frontend)
-3. **Subdominio**: En futura versión, se resolverá desde `{tenant}.baseforge.app`
+3. **Subdominio**: En futura versión, se resolverá desde `{tenant}.eduone.app`
 
 ```typescript
 // Pseudocódigo de resolución

@@ -1,8 +1,8 @@
-# Guía de Creación de Forks — BaseForge SaaS
+# Guía de Creación de Forks — EduOne
 
 > **BF-3214** — Versión 1.0 — 2026-06-14
 
-Esta guía detalla el proceso correcto para crear una nueva aplicación (un fork funcional) utilizando la plantilla BaseForge SaaS.
+Esta guía detalla el proceso correcto para crear una nueva aplicación (un fork funcional) utilizando la plantilla EduOne.
 
 ---
 
@@ -68,12 +68,12 @@ git push -u origin main
 
 Cuando ejecutas `bun run create-app`, el generador realiza las siguientes tareas automáticas:
 
-1. **Reemplazo masivo de nombres (70+ archivos):** Cambia toda referencia a `BaseForge` / `baseforge` por el nombre técnico y visible de tu aplicación en archivos de código, configs de TypeScript, configs de bundlers y documentación.
+1. **Reemplazo masivo de nombres (70+ archivos):** Cambia toda referencia a `Eduone` / `eduone` por el nombre técnico y visible de tu aplicación en archivos de código, configs de TypeScript, configs de bundlers y documentación.
 2. **Actualización de IDs Mobile:** Configura `apps/mobile/app.json` actualizando el `slug`, `name` y `scheme` para Expo.
 3. **Generación de Entorno:** Copia y adapta `.env.example` para generar tu archivo `.env` local con nombres de base de datos personalizados (ej. `mi_nuevo_saas_db`).
 4. **Migración de Dominio Inicial:** Crea un archivo de esquema TypeScript `apps/api/src/database/mi-nuevo-saas-schema.ts` y un archivo SQL de migración en `database/migrations/` bajo el nuevo esquema de base de datos.
 5. **Instalación:** Ejecuta `bun install` para asegurar que las dependencias estén actualizadas.
-6. **Commit Inicial:** Hace `git add -A` y realiza un commit local con el mensaje `chore: init mi-nuevo-saas — fork de BaseForge SaaS`.
+6. **Commit Inicial:** Hace `git add -A` y realiza un commit local con el mensaje `chore: init mi-nuevo-saas — fork de EduOne`.
 
 ---
 

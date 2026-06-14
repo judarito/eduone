@@ -1,4 +1,4 @@
-# Migraciones — BaseForge SaaS
+# Migraciones — EduOne
 
 > **BF-3117** — Versión 1.0 — 2026-06-14
 
@@ -58,5 +58,5 @@ bun run db:studio
 
 | Migración | Descripción |
 |---|---|
-| `001_baseforge_initial_migration.sql` | Schema inicial completo |
+| `001_eduone_initial_migration.sql` | Schema inicial completo |
 | `002_performance_indexes.sql` | Índices de rendimiento |

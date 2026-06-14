@@ -1,4 +1,4 @@
-# Arquitectura General — BaseForge SaaS
+# Arquitectura General — EduOne
 
 > **BF-3105** — Versión 1.0 — 2026-06-14
 

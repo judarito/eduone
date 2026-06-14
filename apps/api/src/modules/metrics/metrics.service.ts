@@ -98,45 +98,45 @@ class MetricsService {
     let prometheus = "";
 
     // API Requests Total
-    prometheus += "# HELP baseforge_api_requests_total Total number of API requests\n";
-    prometheus += "# TYPE baseforge_api_requests_total counter\n";
-    prometheus += `baseforge_api_requests_total ${data.api.totalRequests}\n\n`;
+    prometheus += "# HELP eduone_api_requests_total Total number of API requests\n";
+    prometheus += "# TYPE eduone_api_requests_total counter\n";
+    prometheus += `eduone_api_requests_total ${data.api.totalRequests}\n\n`;
 
     // API Errors Total
-    prometheus += "# HELP baseforge_api_errors_total Total number of API errors (status >= 400)\n";
-    prometheus += "# TYPE baseforge_api_errors_total counter\n";
-    prometheus += `baseforge_api_errors_total ${data.api.totalErrors}\n\n`;
+    prometheus += "# HELP eduone_api_errors_total Total number of API errors (status >= 400)\n";
+    prometheus += "# TYPE eduone_api_errors_total counter\n";
+    prometheus += `eduone_api_errors_total ${data.api.totalErrors}\n\n`;
 
     // Response time average
-    prometheus += "# HELP baseforge_api_response_time_average_ms Average response time of API requests\n";
-    prometheus += "# TYPE baseforge_api_response_time_average_ms gauge\n";
-    prometheus += `baseforge_api_response_time_average_ms ${data.api.averageResponseTimeMs}\n\n`;
+    prometheus += "# HELP eduone_api_response_time_average_ms Average response time of API requests\n";
+    prometheus += "# TYPE eduone_api_response_time_average_ms gauge\n";
+    prometheus += `eduone_api_response_time_average_ms ${data.api.averageResponseTimeMs}\n\n`;
 
     // Requests by tenant
-    prometheus += "# HELP baseforge_api_requests_by_tenant_total Request count partitioned by tenant\n";
-    prometheus += "# TYPE baseforge_api_requests_by_tenant_total counter\n";
+    prometheus += "# HELP eduone_api_requests_by_tenant_total Request count partitioned by tenant\n";
+    prometheus += "# TYPE eduone_api_requests_by_tenant_total counter\n";
     for (const [tenant, count] of Object.entries(data.api.requestsByTenant)) {
-      prometheus += `baseforge_api_requests_by_tenant_total{tenant="${tenant}"} ${count}\n`;
+      prometheus += `eduone_api_requests_by_tenant_total{tenant="${tenant}"} ${count}\n`;
     }
     prometheus += "\n";
 
     // System metrics
-    prometheus += "# HELP baseforge_system_uptime_seconds System uptime in seconds\n";
-    prometheus += "# TYPE baseforge_system_uptime_seconds gauge\n";
-    prometheus += `baseforge_system_uptime_seconds ${data.system.uptimeSeconds}\n\n`;
+    prometheus += "# HELP eduone_system_uptime_seconds System uptime in seconds\n";
+    prometheus += "# TYPE eduone_system_uptime_seconds gauge\n";
+    prometheus += `eduone_system_uptime_seconds ${data.system.uptimeSeconds}\n\n`;
 
-    prometheus += "# HELP baseforge_system_memory_rss_bytes Resident Set Size memory usage\n";
-    prometheus += "# TYPE baseforge_system_memory_rss_bytes gauge\n";
-    prometheus += `baseforge_system_memory_rss_bytes ${data.system.memory.rss}\n\n`;
+    prometheus += "# HELP eduone_system_memory_rss_bytes Resident Set Size memory usage\n";
+    prometheus += "# TYPE eduone_system_memory_rss_bytes gauge\n";
+    prometheus += `eduone_system_memory_rss_bytes ${data.system.memory.rss}\n\n`;
 
-    prometheus += "# HELP baseforge_system_memory_heap_used_bytes Used Heap memory usage\n";
-    prometheus += "# TYPE baseforge_system_memory_heap_used_bytes gauge\n";
-    prometheus += `baseforge_system_memory_heap_used_bytes ${data.system.memory.heapUsed}\n\n`;
+    prometheus += "# HELP eduone_system_memory_heap_used_bytes Used Heap memory usage\n";
+    prometheus += "# TYPE eduone_system_memory_heap_used_bytes gauge\n";
+    prometheus += `eduone_system_memory_heap_used_bytes ${data.system.memory.heapUsed}\n\n`;
 
     // DB Latency
-    prometheus += "# HELP baseforge_database_latency_ms Latency of database roundtrip query\n";
-    prometheus += "# TYPE baseforge_database_latency_ms gauge\n";
-    prometheus += `baseforge_database_latency_ms ${data.system.databaseLatencyMs}\n\n`;
+    prometheus += "# HELP eduone_database_latency_ms Latency of database roundtrip query\n";
+    prometheus += "# TYPE eduone_database_latency_ms gauge\n";
+    prometheus += `eduone_database_latency_ms ${data.system.databaseLatencyMs}\n\n`;
 
     return prometheus;
   }

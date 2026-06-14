@@ -1,4 +1,4 @@
-# Guía de Variables de Entorno — BaseForge SaaS
+# Guía de Variables de Entorno — EduOne
 
 > **BF-3104** — Versión 1.0 — 2026-06-14
 
@@ -28,12 +28,12 @@
 
 | Variable | Descripción | Default |
 |---|---|---|
-| `DATABASE_URL` | URL de conexión PostgreSQL | `postgres://baseforge:baseforge@localhost:5432/baseforge` |
+| `DATABASE_URL` | URL de conexión PostgreSQL | `postgres://eduone:eduone@localhost:5432/eduone` |
 | `DB_HOST` | Host de PostgreSQL | `localhost` |
 | `DB_PORT` | Puerto de PostgreSQL | `5432` |
-| `DB_USER` | Usuario de BD | `baseforge` |
-| `DB_PASSWORD` | Contraseña de BD | `baseforge` |
-| `DB_NAME` | Nombre de la base de datos | `baseforge` |
+| `DB_USER` | Usuario de BD | `eduone` |
+| `DB_PASSWORD` | Contraseña de BD | `eduone` |
+| `DB_NAME` | Nombre de la base de datos | `eduone` |
 
 ### Autenticación JWT
 
@@ -65,7 +65,7 @@
 | `SMTP_PORT` | Puerto SMTP | `587` |
 | `SMTP_USER` | Usuario SMTP | — |
 | `SMTP_PASS` | Contraseña SMTP | — |
-| `SMTP_FROM` | Dirección remitente | `noreply@baseforge.local` |
+| `SMTP_FROM` | Dirección remitente | `noreply@eduone.local` |
 
 ### API Keys externas (opcional)
 

@@ -1,4 +1,4 @@
-# Planes y Suscripciones — BaseForge SaaS
+# Planes y Suscripciones — EduOne
 
 > **BF-3111** — Versión 1.0 — 2026-06-14
 

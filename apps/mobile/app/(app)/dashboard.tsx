@@ -11,7 +11,7 @@ export default function Dashboard() {
   const handleShare = async () => {
     try {
       await Share.share({
-        message: "¡Hola! Estoy usando BaseForge SaaS. Únete a mi espacio de trabajo.",
+        message: "¡Hola! Estoy usando EduOne. Únete a mi espacio de trabajo.",
       });
     } catch (error) {
       console.log(error);

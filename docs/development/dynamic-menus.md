@@ -1,4 +1,4 @@
-# Menús Dinámicos — BaseForge SaaS
+# Menús Dinámicos — EduOne
 
 > **BF-3110** — Versión 1.0 — 2026-06-14
 

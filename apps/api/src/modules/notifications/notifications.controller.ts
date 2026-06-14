@@ -2,7 +2,7 @@ import type { Context } from "hono";
 import { NotificationsService } from "./notifications.service";
 import { parsePaginationParams, buildPaginationMeta } from "../../common/utils/query";
 import { ForbiddenError } from "../../common/errors";
-import { updateNotificationPreferencesSchema } from "@baseforge/validation";
+import { updateNotificationPreferencesSchema } from "@eduone/validation";
 
 export class NotificationsController {
   private service = new NotificationsService();
